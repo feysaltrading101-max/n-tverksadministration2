@@ -636,3 +636,292 @@ nextButton.addEventListener("click", () => {
 });
 
 showQuestion();
+
+  // NYA FRÅGOR (51–75)
+
+  // MICROSOFT AZURE (51–53)
+  {
+    category: "Azure",
+    question: "Vilka kan använda Microsoft Azure enligt studiematerialet?",
+    answers: [
+      "Endast privatpersoner",
+      "Endast stora företag",
+      "Individer, företag och myndigheter",
+      "Endast myndigheter"
+    ],
+    correct: 2
+  },
+  {
+    category: "Azure",
+    question: "Vilket programmeringsstöd erbjuder Microsoft Azure?",
+    answers: [
+      "Endast Microsofts egna programmeringsspråk",
+      "Flera språk, verktyg och ramverk från Microsoft och tredje part",
+      "Endast Python och Java",
+      "Inga externa programmeringsverktyg"
+    ],
+    correct: 1
+  },
+  {
+    category: "Azure",
+    question: "På vilken konferens introducerades Azure år 2008?",
+    answers: [
+      "Microsoft Build",
+      "Google I/O",
+      "Apple WWDC",
+      "Professional Developers Conference (PDC)"
+    ],
+    correct: 3
+  },
+
+  // VPS (54–56)
+  {
+    category: "VPS",
+    question: "Vad är en VPS rent tekniskt?",
+    answers: [
+      "En virtuell maskin",
+      "Ett programmeringsspråk",
+      "En fysisk nätverkskabel",
+      "En SQL-databas"
+    ],
+    correct: 0
+  },
+  {
+    category: "VPS",
+    question: "Vad kan en kund vanligtvis göra med administratörsbehörighet på sin VPS?",
+    answers: [
+      "Endast besöka hemsidor",
+      "Ändra andra kunders VPS",
+      "Installera olika program",
+      "Kontrollera hela hostingföretagets nätverk"
+    ],
+    correct: 2
+  },
+  {
+    category: "VPS",
+    question: "Vilken funktion kan en VPS fylla jämfört med en fysisk serverdator?",
+    answers: [
+      "Den kan endast lagra bilder",
+      "Den kan fylla samma funktion i många fall",
+      "Den kan inte köra operativsystem",
+      "Den kan endast användas för databaser"
+    ],
+    correct: 1
+  },
+
+  // POWERSHELL (57–63)
+  {
+    category: "PowerShell",
+    question: "När blev PowerShell open source och cross-platform?",
+    answers: [
+      "18 augusti 2016",
+      "25 mars 2014",
+      "1 januari 2010",
+      "Oktober 2008"
+    ],
+    correct: 0
+  },
+  {
+    category: "PowerShell",
+    question: "Vad innebär interactive use i PowerShell?",
+    answers: [
+      "Att skapa en databas",
+      "Att installera ett operativsystem",
+      "Att köra kommandon direkt i terminalen",
+      "Att automatiskt starta en web server"
+    ],
+    correct: 2
+  },
+  {
+    category: "PowerShell",
+    question: "Vad används en script interpreter till i PowerShell?",
+    answers: [
+      "Att visa webbsidor",
+      "Att köra PowerShell-skript",
+      "Att skapa virtuella maskiner",
+      "Att hantera SQL-tabeller"
+    ],
+    correct: 1
+  },
+  {
+    category: "PowerShell",
+    question: "Vad skrivs ut av följande kod? $i = 5; $square = $i * $i; Write-Host $square",
+    answers: [
+      "10",
+      "15",
+      "20",
+      "25"
+    ],
+    correct: 3
+  },
+  {
+    category: "PowerShell",
+    question: "Hur många gånger körs loopen om den börjar med $i = 1 och använder villkoret $i -le 5?",
+    answers: [
+      "5 gånger",
+      "4 gånger",
+      "6 gånger",
+      "1 gång"
+    ],
+    correct: 0
+  },
+  {
+    category: "PowerShell",
+    question: "Vad gör $i++ i en for-loop?",
+    answers: [
+      "Multiplicerar värdet med två",
+      "Nollställer variabeln",
+      "Ökar värdet med ett",
+      "Minskar värdet med ett"
+    ],
+    correct: 2
+  },
+  {
+    category: "PowerShell",
+    question: "Vad händer i en if-elseif-else-sats om inget av de tidigare villkoren stämmer?",
+    answers: [
+      "Programmet raderas",
+      "Else-blocket körs",
+      "Alla villkor körs igen",
+      "En ny variabel skapas"
+    ],
+    correct: 1
+  },
+
+  // WEB SERVERS (64–67)
+  {
+    category: "Web Servers",
+    question: "Vad skapades HTTP för att distribuera?",
+    answers: [
+      "Databaser",
+      "Operativsystem",
+      "PowerShell-skript",
+      "Webbinnehåll"
+    ],
+    correct: 3
+  },
+  {
+    category: "Web Servers",
+    question: "Vilket av följande kan vara en user agent?",
+    answers: [
+      "En web crawler",
+      "En SQL-tabell",
+      "En fysisk serverdisk",
+      "En nätverkskabel"
+    ],
+    correct: 0
+  },
+  {
+    category: "Web Servers",
+    question: "Vad händer efter att en web server fått en HTTP-förfrågan?",
+    answers: [
+      "Den stänger alltid av sig",
+      "Den skapar automatiskt en Git-repository",
+      "Den svarar med det efterfrågade innehållet",
+      "Den raderar användarens webbläsare"
+    ],
+    correct: 2
+  },
+  {
+    category: "Web Servers",
+    question: "Vad avgör vilken typ av hårdvara som behövs för en web server?",
+    answers: [
+      "Vilket programmeringsspråk som används",
+      "Hur stor belastning servern förväntas utsättas för",
+      "Hur många databaser som finns i världen",
+      "Vilken webbläsare användaren har"
+    ],
+    correct: 1
+  },
+
+  // FILE SERVERS / SMB (68–70)
+  {
+    category: "File Servers",
+    question: "Vilka ytterligare resurser kan SMB användas för att dela utöver filer?",
+    answers: [
+      "Endast databaser",
+      "Endast webbsidor",
+      "Endast operativsystem",
+      "Skrivare och serielaportar"
+    ],
+    correct: 3
+  },
+  {
+    category: "File Servers",
+    question: "Vad är en viktig funktion hos SMB:s IPC-mekanism?",
+    answers: [
+      "Att möjliggöra autentiserad kommunikation mellan processer",
+      "Att skapa virtuella maskiner",
+      "Att kompilera PowerShell-skript",
+      "Att hantera Git-versioner"
+    ],
+    correct: 0
+  },
+  {
+    category: "File Servers",
+    question: "Vilken typ av kommunikation används SMB för mellan noder?",
+    answers: [
+      "Endast kommunikation via internet",
+      "Kommunikation mellan noder på ett nätverk",
+      "Endast kommunikation mellan databaser",
+      "Endast trådlös kommunikation"
+    ],
+    correct: 1
+  },
+
+  // SQL / DATABASES (71–75)
+  {
+    category: "SQL",
+    question: "Vilken datatyp används för att lagra ett heltal i SQL-exemplet?",
+    answers: [
+      "VARCHAR",
+      "FLOAT",
+      "INT",
+      "TEXT"
+    ],
+    correct: 2
+  },
+  {
+    category: "SQL",
+    question: "Vad betyder VARCHAR(20) i kolumnen customerid?",
+    answers: [
+      "Att kolumnen kan lagra text med maximalt 20 tecken",
+      "Att kolumnen måste innehålla exakt 20 heltal",
+      "Att tabellen innehåller 20 rader",
+      "Att databasen har 20 tabeller"
+    ],
+    correct: 0
+  },
+  {
+    category: "SQL",
+    question: "Vilken information definieras när man skapar tabellen customer_db?",
+    answers: [
+      "En lista över alla databaser",
+      "En PowerShell-loop",
+      "En web server",
+      "Kolumnerna id, name, surname och customerid"
+    ],
+    correct: 3
+  },
+  {
+    category: "SQL",
+    question: "Vad anges efter VALUES i ett INSERT INTO-kommando?",
+    answers: [
+      "Namnet på en ny databas",
+      "Värdena som ska läggas till i tabellen",
+      "Namnet på operativsystemet",
+      "En lista över SQL-kommandon"
+    ],
+    correct: 1
+  },
+  {
+    category: "SQL",
+    question: "Vilket av följande är ett korrekt exempel på att välja databasen staging_db?",
+    answers: [
+      "CREATE staging_db;",
+      "SHOW staging_db;",
+      "USE staging_db;",
+      "INSERT staging_db;"
+    ],
+    correct: 2
+  }
