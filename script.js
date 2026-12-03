@@ -1,4 +1,3 @@
-
 const questions = [
   // AZURE (1–7)
   {
@@ -478,135 +477,178 @@ const questions = [
   }
 ];
 
-// QUIZ SYSTEM
+// QUIZ SYSTEM - FÖRBÄTTRAD VERSION
 
-let current = 0;
-let score = 0;
-let answered = false;
+document.addEventListener("DOMContentLoaded", function () {
 
-const questionElement = document.getElementById("question");
-const answersElement = document.getElementById("answers");
-const resultElement = document.getElementById("result");
-const nextButton = document.getElementById("next");
+  let current = 0;
+  let score = 0;
+  let answered = false;
 
-function showQuestion() {
-  answered = false;
+  const questionElement = document.getElementById("question");
+  const answersElement = document.getElementById("answers");
+  const resultElement = document.getElementById("result");
+  const nextButton = document.getElementById("next");
+  const progressElement = document.getElementById("progress");
+  const categoryElement = document.getElementById("category");
 
-  const q = questions[current];
-
-  questionElement.textContent = q.question;
-  resultElement.textContent = "";
-
-  nextButton.disabled = true;
-  nextButton.textContent = "Nästa fråga";
-
-  const progress = document.getElementById("progress");
-
-  if (progress) {
-    progress.textContent =
-      `Fråga ${current + 1} av ${questions.length}`;
-  }
-
-  const category = document.getElementById("category");
-
-  if (category) {
-    category.textContent = q.category;
-  }
-
-  answersElement.innerHTML = "";
-
-  q.answers.forEach((answer, index) => {
-    const button = document.createElement("button");
-
-    button.textContent = answer;
-    button.className = "answer-button";
-
-    button.onclick = () => checkAnswer(index);
-
-    answersElement.appendChild(button);
-  });
-}
-
-function checkAnswer(selected) {
-  if (answered) return;
-
-  answered = true;
-
-  const q = questions[current];
-  const buttons = answersElement.querySelectorAll("button");
-
-  if (selected === q.correct) {
-    score++;
-
-    resultElement.textContent = "Rätt svar! 🎉";
-    resultElement.style.color = "green";
-
-    buttons[selected].style.background = "#16a34a";
-  } else {
-    resultElement.textContent =
-      "Fel svar! Rätt svar är: " + q.answers[q.correct];
-
-    resultElement.style.color = "red";
-
-    buttons[selected].style.background = "#dc2626";
-    buttons[q.correct].style.background = "#16a34a";
-  }
-
-  buttons.forEach(button => {
-    button.disabled = true;
-  });
-
-  nextButton.disabled = false;
-}
-
-function showFinalResult() {
-  questionElement.textContent = "Provet är klart!";
-
-  answersElement.innerHTML = "";
-
-  const percentage = Math.round(
-    (score / questions.length) * 100
-  );
-
-  const category = document.getElementById("category");
-
-  if (category) {
-    category.textContent = "Slutresultat";
-  }
-
-  const progress = document.getElementById("progress");
-
-  if (progress) {
-    progress.textContent =
-      `${questions.length} frågor besvarade`;
-  }
-
-  resultElement.style.color = "#2563eb";
-
-  resultElement.textContent =
-    `Du fick ${score} av ${questions.length} rätt! (${percentage}%)`;
-
-  nextButton.textContent = "Gör om provet";
-  nextButton.disabled = false;
-}
-
-nextButton.addEventListener("click", () => {
-  if (current === questions.length) {
-    current = 0;
-    score = 0;
-    showQuestion();
+  // Kontrollera att HTML-elementen finns
+  if (
+    !questionElement ||
+    !answersElement ||
+    !resultElement ||
+    !nextButton
+  ) {
+    console.error("Ett eller flera HTML-element saknas!");
     return;
   }
 
-  current++;
-
-  if (current < questions.length) {
-    showQuestion();
-  } else {
-    showFinalResult();
+  // Kontrollera att frågorna finns
+  if (!Array.isArray(questions) || questions.length !== 75) {
+    console.error("Fel antal frågor:", questions.length);
+    return;
   }
+
+  function showQuestion() {
+
+    answered = false;
+
+    const q = questions[current];
+
+    questionElement.textContent = q.question;
+    resultElement.textContent = "";
+    resultElement.style.color = "white";
+
+    nextButton.disabled = true;
+    nextButton.textContent = "Nästa fråga";
+
+    if (progressElement) {
+      progressElement.textContent =
+        `Fråga ${current + 1} av ${questions.length}`;
+    }
+
+    if (categoryElement) {
+      categoryElement.textContent = q.category;
+    }
+
+    answersElement.innerHTML = "";
+
+    q.answers.forEach((answer, index) => {
+
+      const button = document.createElement("button");
+
+      button.textContent = answer;
+      button.type = "button";
+      button.className = "answer-button";
+
+      button.addEventListener("click", function () {
+        checkAnswer(index);
+      });
+
+      answersElement.appendChild(button);
+
+    });
+  }
+
+  function checkAnswer(selected) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const q = questions[current];
+
+    const buttons =
+      answersElement.querySelectorAll("button");
+
+    if (selected === q.correct) {
+
+      score++;
+
+      resultElement.textContent = "Rätt svar! 🎉";
+      resultElement.style.color = "#22c55e";
+
+      buttons[selected].style.background = "#16a34a";
+
+    } else {
+
+      resultElement.textContent =
+        "Fel svar! Rätt svar är: " +
+        q.answers[q.correct];
+
+      resultElement.style.color = "#ef4444";
+
+      buttons[selected].style.background = "#dc2626";
+      buttons[q.correct].style.background = "#16a34a";
+
+    }
+
+    buttons.forEach(button => {
+      button.disabled = true;
+    });
+
+    nextButton.disabled = false;
+  }
+
+  function showFinalResult() {
+
+    questionElement.textContent = "Provet är klart! 🎉";
+
+    answersElement.innerHTML = "";
+
+    const percentage = Math.round(
+      (score / questions.length) * 100
+    );
+
+    if (categoryElement) {
+      categoryElement.textContent = "Slutresultat";
+    }
+
+    if (progressElement) {
+      progressElement.textContent =
+        `${questions.length} av ${questions.length} frågor besvarade`;
+    }
+
+    resultElement.style.color = "#60a5fa";
+
+    resultElement.textContent =
+      `Du fick ${score} av ${questions.length} rätt! (${percentage}%)`;
+
+    nextButton.textContent = "Gör om provet";
+    nextButton.disabled = false;
+  }
+
+  nextButton.addEventListener("click", function () {
+
+    if (current === questions.length) {
+
+      current = 0;
+      score = 0;
+
+      showQuestion();
+
+      return;
+    }
+
+    current++;
+
+    if (current < questions.length) {
+
+      showQuestion();
+
+    } else {
+
+      showFinalResult();
+
+    }
+
+  });
+
+  // Starta provet
+  showQuestion();
+
 });
 
-showQuestion();
+
 
   
